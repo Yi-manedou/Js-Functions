@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title> JS Functions </title>
+
+    <style>
+      body {
+        font-family: Arial;
+        text-align: center;
+        background: #f4f4f4;
+      }
+
+      .box {
+        width: 350px;
+        background: white;
+        margin: 30px auto;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+
+      button {
+        padding: 10px;
+        margin: 5px;
+        background: #f7df1e;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+        border-radius: 5px;
+      }
+
+      button:hover {
+        background: black;
+        color: white;
+      }
+
+      input {
+        padding: 8px;
+        width: 80%;
+        margin: 5px;
+      }
+
+      #result {
+        margin-top: 15px;
+        font-weight: bold;
+        color: green;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>JavaScript Functions</h1>
+
+    <div class="box">
+      <input type="text" id="name" placeholder="Write your name" />
+
+      <br />
+
+      <button onclick="declarationFunc()">Function Declaration</button>
+      <button onclick="expressionFunc()">Function Expression</button>
+      <button onclick="arrowFunc()">Arrow Function</button>
+      <button onclick="paramFunc('Imane')">Function Parameters</button>
+      <button onclick="showAdd()">Return Function</button>
+
+      <p id="result">Result...</p>
+    </div>
+
+    <script>
+      /* 1️⃣ Function Declaration */
+      function declarationFunc() {
+        const name = document.getElementById("name").value;
+        document.getElementById("result").innerText =
+          "Hello " + name + " (Declaration Function)";
+      }
+
+      /* 2️⃣ Function Expression */
+      const expressionFunc = function () {
+        document.getElementById("result").innerText =
+          "This is Function Expression";
+      };
+
+      /* 3️⃣ Arrow Function */
+      const arrowFunc = () => {
+        document.getElementById("result").innerText = "This is Arrow Function";
+      };
+
+      /* 4️⃣ Function with Parameters */
+      function paramFunc(name) {
+        document.getElementById("result").innerText =
+          "Hello " + name + " (Parameter Function)";
+      }
+
+      /* 5️⃣ Function with Return */
+      const add = (a, b) => {
+        return a + b;
+      };
+
+      function showAdd() {
+        const result = add(5, 3);
+        document.getElementById("result").innerText = "5 + 3 = " + result;
+      }
+    </script>
+  </body>
+</html>
